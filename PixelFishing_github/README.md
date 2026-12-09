@@ -1,0 +1,36 @@
+# Pixel Fishing
+
+一个独立的 Windows 横版像素钓鱼小游戏。画面只有河流、钓竿和鱼，没有人物或宠物角色。
+
+## 运行环境
+- Windows 10/11
+- Python 3.10 或更高版本
+
+## 启动
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python main.py
+```
+
+## 操作
+- 按住鼠标左键：鱼竿下竿；鱼线碰到鱼后开始计时，进度条达到 100% 才会成功钓起。\n- 钓中鱼后继续按住左键；进度完成前松开，鱼会逃走。\n- 小鱼约需 1.5 秒，普通鱼约需 2.5 秒，大鱼约需 4 秒；鱼竿升级可提高收线速度。\n- 大鱼会挣扎，使进度条短暂倒退；升级鱼竿可提高稳定性。\n- 炸弹鱼与普通鱼外观相同，进度完成后才揭晓并爆炸，结束当前回合。
+- 鼠标右键：打开/关闭菜单。
+- 菜单内可查看时间、金币、当前鱼竿，购买下一等级鱼竿、重新开始或退出。
+- ESC：关闭菜单。\n- Windows 窗口保留关闭按钮和可调整大小的边框，隐藏最小化与最大化按钮。
+
+## 游戏规则
+- 每局 5 分钟。
+- 鱼的重量和售价不同。
+- 鱼超过鱼竿承重时会导致鱼竿损坏并降一级（最低为木质鱼竿）。
+- 成功捕获的鱼会获得金币，金币、鱼竿等级、累计捕获数和最佳单局收入保存在 `data/save.json`。
+
+## 打包为 EXE
+```powershell
+pip install pyinstaller
+pyinstaller --noconfirm --clean --onefile --windowed --name PixelFishing main.py
+```
+生成文件：`dist\PixelFishing.exe`
+
+注意：首次运行需要联网安装 pygame；打包后的 EXE 不需要目标电脑安装 Python。

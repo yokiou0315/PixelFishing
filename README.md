@@ -1,6 +1,11 @@
 # Pixel Fishing
 
 一款独立运行的 Windows 横版像素钓鱼小游戏。画面包含河流、鱼竿和各种鱼类，采用简洁的像素风格。
+## 游戏画面
+
+![游戏主界面](assets/screenshots/game.png)
+
+![游戏菜单](assets/screenshots/menu.png)
 
 ## 游戏规则
 
